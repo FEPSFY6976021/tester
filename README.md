@@ -1,2 +1,442 @@
-# tester
-my testing website
+!DOCTYPE html>
+<html>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sections = [
+        "abstract",
+        "introduction",
+        "scours",
+        "piers",
+        "environment",
+        "reference"
+    ];
+
+    // Create background layers automatically
+    sections.forEach(section => {
+        const layer = document.createElement("div");
+
+        layer.className = "background-layer";
+        layer.id = "bg-" + section;
+
+        document.body.prepend(layer);
+    });
+
+    const headings = Array.from(document.querySelectorAll("h1, h2, h3"));
+
+    const sectionHeadings = {
+        "abstract": "abstract",
+        "introduction": "introduction",
+        "scours": "scours",
+        "bridge structural piers": "piers",
+        "enviromental factors": "environment",
+        "environmental factors": "environment",
+        "reference": "reference"
+    };
+
+    const headingSections = headings
+        .map(heading => ({
+            element: heading,
+            section: sectionHeadings[
+                heading.textContent.trim().toLowerCase()
+            ]
+        }))
+        .filter(item => item.section);
+
+    function updateBackground() {
+
+        let currentSection = "abstract";
+
+        headingSections.forEach(item => {
+            const position = item.element.getBoundingClientRect().top;
+
+            if (position <= window.innerHeight * 0.45) {
+                currentSection = item.section;
+            }
+        });
+
+        document.querySelectorAll(".background-layer")
+            .forEach(layer => {
+                layer.classList.toggle(
+                    "active",
+                    layer.id === "bg-" + currentSection
+                );
+            });
+    }
+
+    window.addEventListener("scroll", updateBackground, {
+        passive: true
+    });
+
+    window.addEventListener("resize", updateBackground);
+
+    updateBackground();
+
+});
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ENG0018 Computer Laboratory 2026/27</title>
+
+
+
+
+    
+    <style>
+        table {
+            font-family: arial, sans-serif;
+            border-collapse: collapse;
+            width: 50%;
+            margin-top: 20px;
+        }
+
+        td, th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #dddddd;
+        }
+        tr:nth-child(odd) {
+            background-color: white;
+        }
+
+        p.ex1 {
+            margin-left: 250px;
+        }
+    </style>
+
+
+
+    
+
+    <style>
+  .section-text {
+    max-width: 1100px;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    text-align: justify;
+    margin: 20px 0;
+    color: #222;
+  }
+
+  .section-text p {
+    margin: 0 0 1em 0;
+  }
+
+    .main-content h3 {
+    font-size: 1.8rem;   
+    color: #0f4c81;      
+    margin-bottom: 12px; 
+}
+</style>
+
+
+
+
+    
+
+<style>
+    .paragraph-with-image {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.paragraph-with-image img {
+    width: 400px;
+    max-width: 50%;
+    height: auto;
+}
+</style>
+
+    
+    
+<style>
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000; 
+      background-color: #D3EEFF;
+      padding: 12px 0;
+      border-bottom: 1px solid #e2e8f0;
+}
+
+</style>
+
+    
+
+<style>
+    .nav-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; 
+    gap: 15px;      
+    margin: 30px 50px 30px 0;
+    position: sticky; top: 0;
+}
+
+.nav-buttons a {
+    flex: 1;                  
+    text-align: center;
+    background-color: #25384A; 
+    color: white;
+    text-decoration: none;  
+    padding: 16px 10px;
+    border-radius: 8px;      
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: background-color 0.2s ease;
+}
+.nav-buttons a:hover {
+    background-color: #003F6E;
+    transform: translateY(-2px);
+}
+</style>
+
+
+
+
+    
+
+<style>
+    .main-content {
+    margin-left: 150px; 
+    margin-right: 50px; 
+    }
+</style>
+
+
+
+
+    
+
+    
+</head>
+
+<body style="background-color:#D3EEFF; margin-left:50px;">
+    <div style="background-color:#FFFFFF; margin: -50px; padding: 50px; margin-bottom: 20px;">
+        <img src="WebBanner2026.png" alt="banner" width="1200" height="300">
+        <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
+        <h2>Student URN: 6976021</h2>
+        <hr>
+        <h2 style="font-family:calibri;"><b>Conference Paper: The structual problems with bridges over water</b></h2>
+        <hr>
+    </div>
+
+    <nav class="nav-buttons">
+    <a href="#Abstract">Abstract</a>
+    <a href="#Introduction">Introduction</a>
+    <a href="#Scours">Scours</a>
+    <a href="#Piers">Piers</a>
+    <a href="#Natural">Enviormental factors</a>
+    <a href="#Reference">Reference</a>
+
+        
+</nav>
+
+<div class = "main-content">
+    <hr>
+
+    <h3 id="Abstract">Abstract</h3>
+    <div id="Abstract_InText" class="section-text">
+    <p>Bridges constructed over water face unique structural challenges compared to land-based crossings due to constant exposure to hydraulic forces and environmental stresses. 
+    This paper examines the critical factors affecting the structural integrity and longevity of over-water bridges. By evaluating these vulnerabilities alongside contemporary engineering countermeasures,
+    this study illustrates how modern engineering ensures the safety, stability, and durability of aquatic infrastructure over its intended lifespan</p>
+    </div>
+
+    <h3 id="Introduction">Introduction</h3>
+    <div id="Introduction_InText" class="section-text">
+        <p>Bridges have long been vital to transportation, evolving from simple stone and timber spans into complex structures built for heavy modern loads. However, building bridges over water introduces distinct challenges compared to land-based structures. 
+            Submerged foundations and supporting pillars face constant exposure to flowing water, waves, and currents, leaving them vulnerable to erosion and scour alongside everyday stresses like heavy traffic, vibrations, and temperature fluctuations.</p>
+
+        <p>This paper examines the primary factors affecting the structural integrity of aquatic bridges, focusing on hydraulic erosion, load-bearing capacity, thermal expansion, mechanical resonance,
+            and pillar design. By analysing these challenges, this study explores how engineers ensure water-crossing bridges remain stable, durable, and safe throughout their lifespan.</p>
+    </div>
+
+<h3 id="Scours">Scours</h3>
+<div class="paragraph-with-image">
+    <div id="Scours_InText" class="section-text">
+        <p>As bridges are made to be able to hold a large sum of weight, the pillars what are the main support of the bridges must be very durable to be able to maintain its strength and withstand erosion caused by the movement or sediment in the water. 
+        The most common reasons bridges fail is due to the scouring. Scouring is the removal of sediment from the banks of the floor and It can have huge effects of bridges structural integrity. A recent example of a bridge that collapses due to scouring is the Tadcaster bridge in North Yorkshire. There are 3 types: local, contractional and long-term.</p>
+        <p>Local scour is the removal of around the pillar caused by accelerated water forming vortices patterns when contacting the pillars. This creates a powerful current that can expose the base foundations of the pillars.</p>
+      <p>Contractional scours are more for bridges over a river that has fast moving water going through it. The fast-moving water goes from a wide flow area to a smaller one which creates more pressure and removes more ground sediment.</p>
+      <p>Long-term scour is the gradual long-term lowering of banks rivers natural dynamics, human activities and stream changes. It slowly changes the depth of coverage that the sediment provides and exposes the foundations to get damaged.</p>
+      <p>Due to these issues, engineers must build measures to prevent these factors creating a major structural issue. They can do this is numerous ways, examples being added physical barriers, flow modifications to redirect the
+      rivers energy and built in preventions like deep driven foundations that pass the calculated potential scour depth.</p>
+    </div>
+     <img src="scours image.jpg" alt="Scour forming around a bridge pier">
+</div>
+
+    
+
+
+    
+<title>The percentage effects of each type of scours</title>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<div id="chart_div" style="width: 900px; height: 600px;"></div>
+<script type="text/javascript">
+    google.charts.load('current', { packages: ['corechart'] });
+    google.charts.setOnLoadCallback(drawChart); 
+    function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+            ['Task', 'Hours per Day'],
+            ['Local', 65],
+            ['Contractional', 30],
+            ['Long-term', 5],
+        ]);
+        var options = {
+            title: 'The percentage effects of each type of scours',
+            width: 900,
+            height: 600,
+            backgroundColor: '#D3EEFF',
+            pieSliceTextStyle: {
+            fontSize: 20,      
+            bold: true,        
+            color: 'white'     
+            }
+        };
+        var chart = new google.visualization.PieChart(document.getElementById('chart_div'));
+        chart.draw(data, options);
+    }
+</script>
+
+
+    
+<h3 id="Piers">Bridge structual piers</h3>
+<div id="Piers_InText" class="section-text">    
+    <p> Bridges that are located over water, must be prepared to be constantly under pressure from the strength of a water's current. Something very important that engineers must think deeply about, is what bridge piers to use to hold up the bridge.
+    A bridge pier's main use is to hold the bridge up and take the load of as many cars as the bridge can hold; however, the piers must be specifically chosen depending on factors and limitations like cost, scour performance, and water depth. 
+    They are made with critical factors in mind to survive in the water.
+    The main factors engineers consider are how well the piers cut through water, scour protection, and vessel collision protection. From my research, I found there are three types of piers that are primarily used for bridges over water.</p>
+
+    <p>Circular or hammerhead piers are very reliable overall piers. They have a circular cross-section, which offers less resistance to water flowing from changing directions. This reduces the risk of scour by a large amount.
+    This type of pier is best for moderate-depth water with strong currents.
+    The cost, however, is moderate to high due to the heavy machinery required, such as marine drilling rigs. </p>
+    
+    <p>Pile bent piers are rows of slender piles made of materials like timber or steel, driven straight into the riverbed. They eliminate the need for concrete footings, which drastically decreases the price of pile bents.
+        They are quick and cheap to put into place, but they must be used in shallow water. Pile bents also don’t have the best scour prevention and have a high probability of catching floating debris.</p>
+
+    <p>Solid wall piers with cutwaters and caisson foundations are a popular combination for deep, fast-flowing water. They work by using their sheer mass to resist extreme lateral forces from currents or other natural effects.
+        They are shaped like a ship's bow so that they cut through water effectively, giving them good scour resistance performance.
+        However, due to the depth of the water they are most used in, they are very complex to put into place and take a lot of time, making them very expensive. </p>
+</div>
+
+
+    
+<h3 id="Natural">Enviromental factors</h3>
+<div id="Natural_InText" class="section-text">    
+    <p>Building a bridge over water also involves natural challenges that are more unpredictable, meaning engineers must prepare their designs to face them. One major factor is the climate and temperature of the location where the bridge is built.
+        Reinforced concrete is a material that expands when heated and contracts when cooled. If not accounted for, this can cause severe structural cracks in the foundations and joints of the piers and bridge,
+        which can lead to failure under pressure. A real example of this occurred in China in 2022, when a bridge buckled and collapsed during a heatwave due to the material expanding. Engineers combat this by using methods like expansion joints,
+        which deliberately leave gaps to allow for expansion.</p>
+    
+    <p>Another naturally occurring effect engineers must be mindful of is mechanical resonance. This happens when an external force, such as wind, pushes the bridge in a steady rhythm, 
+        causing it to sway increasingly. This is a larger issue for bridges over wide bodies of water, as longer coastal bridges flex more easily and the unobstructed, steady winds create
+        stronger gusts. An example of this was the Tacoma Narrows Bridge in Washington, USA, which collapsed due to strong, rhythmic winds. To prevent this from happening again, engineers 
+        use aerodynamic designs. These shapes break up the airflow, putting less force on the structure and reducing the sway of the bridge.</p>
+</div>
+    
+    
+<h3 id="Reference">Reference</h3>
+    <pre id="Reference_InText">
+four four four four
+    </pre>
+
+    
+</div>
+
+</body>
+
+
+
+<!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- Last commit time display -->
+<div id="last-updated">Loading last update time...</div>
+<!-- Verify Button -->
+<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+    Verify Last Modified Time
+</button>
+<script>
+    async function getLastUpdatedTime() {
+        const username = 'FEPSFY6976021';
+        const repo = 'FY6976021';
+       
+        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+        try {
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/vnd.github.v3+json',
+                }
+            });
+            if (!response.ok) {
+                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+            }
+            const commits = await response.json();
+            if (commits && commits.length > 0) {
+                const lastCommitDate = new Date(commits[0].commit.committer.date);
+               
+                // Displaying the time on load
+                document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+            } else {
+                document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+            }
+        } catch (error) {
+            console.error('Error fetching the last updated time:', error);
+            document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+        }
+    }
+    // Function to verify the last update time by re-fetching it from the API
+    async function verifyLastUpdatedTime() {
+        document.getElementById('last-updated').innerText = 'Verifying...';
+        await getLastUpdatedTime();
+        alert("Last modified time has been successfully verified from GitHub API.");
+    }
+    // Initial load to display the time on page load
+    window.onload = getLastUpdatedTime;
+</script>
+
+
+ <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <!-- ////////////////////////////// Word count function ////////////////////////////// -->
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+<!-- Placeholder for total word count -->
+<p id="totalWordCount"></p>
+<hr>
+<script>
+  // Function to calculate and display word count for a specified section
+  function displayWordCount(sectionId, outputId) {
+    // Get the text content from the specified section
+    const text = document.getElementById(sectionId).textContent;
+    // Split text into words based on spaces and filter out any empty strings
+    const wordArray = text.trim().split(/\s+/);
+    // Count the words
+    const wordCount = wordArray.length;
+    // Return the word count for summing purposes
+    return wordCount;
+  }
+  // Function to calculate and display total word count from selected sections
+  function displayTotalWordCount() {
+    // Calculate word count for each section and accumulate the total
+    const AbstractCount = displayWordCount("Abstract_InText");
+    const IntroductionCount = displayWordCount("Introduction_InText");
+    const ScoursCount = displayWordCount("Scours_InText");
+    const PiersCount = displayWordCount("Piers_InText");
+    const NaturalCount = displayWordCount("Natural_InText");
+    // Calculate the sum of all selected sections
+    const totalWordCount = IntroductionCount + ScoursCount + AbstractCount + PiersCount + NaturalCount;
+    // Display the total word count
+    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+  }
+  // Run the function for specific sections and display total count when the page loads
+  window.onload = displayTotalWordCount;
+</script>
+
+</html>
