@@ -220,7 +220,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <body style="background-color:#D3EEFF; margin-left:50px;">
     <div style="background-color:#FFFFFF; margin: -50px; padding: 50px; margin-bottom: 20px;">
-        <img src="WebBanner2026.png" alt="banner" width="1200" height="300">
         <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
         <h2>Student URN: 6976021</h2>
         <hr>
@@ -269,7 +268,6 @@ document.addEventListener("DOMContentLoaded", function () {
       <p>Due to these issues, engineers must build measures to prevent these factors creating a major structural issue. They can do this is numerous ways, examples being added physical barriers, flow modifications to redirect the
       rivers energy and built in preventions like deep driven foundations that pass the calculated potential scour depth.</p>
     </div>
-     <img src="scours image.jpg" alt="Scour forming around a bridge pier">
 </div>
 
     
