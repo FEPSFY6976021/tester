@@ -1,4 +1,5 @@
-
+<!DOCTYPE html>
+<html>
 document.addEventListener("DOMContentLoaded", function () {
 
     const sections = [
