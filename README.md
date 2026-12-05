@@ -1,82 +1,13 @@
-!DOCTYPE html>
 <html>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const sections = [
-        "abstract",
-        "introduction",
-        "scours",
-        "piers",
-        "environment",
-        "reference"
-    ];
-
-    // Create background layers automatically
-    sections.forEach(section => {
-        const layer = document.createElement("div");
-
-        layer.className = "background-layer";
-        layer.id = "bg-" + section;
-
-        document.body.prepend(layer);
-    });
-
-    const headings = Array.from(document.querySelectorAll("h1, h2, h3"));
-
-    const sectionHeadings = {
-        "abstract": "abstract",
-        "introduction": "introduction",
-        "scours": "scours",
-        "bridge structural piers": "piers",
-        "enviromental factors": "environment",
-        "environmental factors": "environment",
-        "reference": "reference"
-    };
-
-    const headingSections = headings
-        .map(heading => ({
-            element: heading,
-            section: sectionHeadings[
-                heading.textContent.trim().toLowerCase()
-            ]
-        }))
-        .filter(item => item.section);
-
-    function updateBackground() {
-
-        let currentSection = "abstract";
-
-        headingSections.forEach(item => {
-            const position = item.element.getBoundingClientRect().top;
-
-            if (position <= window.innerHeight * 0.45) {
-                currentSection = item.section;
-            }
-        });
-
-        document.querySelectorAll(".background-layer")
-            .forEach(layer => {
-                layer.classList.toggle(
-                    "active",
-                    layer.id === "bg-" + currentSection
-                );
-            });
-    }
-
-    window.addEventListener("scroll", updateBackground, {
-        passive: true
-    });
-
-    window.addEventListener("resize", updateBackground);
-
-    updateBackground();
-
-});
-
 <head>
+    
+<!-- <link rel="stylesheet" href="style.css">  -->
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ENG0018 Computer Laboratory 2026/27</title>
+
+
 
 
 
@@ -216,16 +147,47 @@ document.addEventListener("DOMContentLoaded", function () {
     
 
     
+
+<style id="blue-wave-redesign">
+:root { --navy:#092f5d; --blue:#1769aa; --ink:#082b55; --line:#245b8b; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; padding:0 0 170px; color:var(--ink); font-family:Georgia, 'Times New Roman', serif; background-color:#c9e7fb; background-image:linear-gradient(180deg,#a9d8f8 0%,#d8edfc 28%,#e8f5fd 72%,#b8dcf5 100%), url('bridge_site_assets/bottom-waves.svg'); background-repeat:no-repeat,no-repeat; background-position:top left,bottom left; background-size:100% 100%,100% 220px; background-attachment:scroll,scroll; }
+.site-header { margin:0; padding:0 5.5% 18px; text-align:center; background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(225,242,253,.38)); }
+.bridge-banner { display:block; width:calc(100% + 11.8%); height:210px; margin:0 -5.9% 12px; object-fit:cover; object-position:center 46%; }
+.site-header h1 { margin:8px 0 2px; color:var(--navy); font-size:clamp(2rem,3.2vw,3.1rem); }
+.site-header h2 { color:var(--navy); margin:7px 0; }
+.site-header hr { border:0; border-top:1px solid var(--line); margin:16px 0; }
+.site-header h2[style] { font-size:clamp(1.25rem,2vw,1.8rem); }
+.nav-buttons { position:sticky; top:0; z-index:1000; display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:0 auto 24px; padding:12px 5%; background:rgba(207,233,250,.92); backdrop-filter:blur(8px); border-bottom:1px solid rgba(36,91,139,.25); }
+.nav-buttons a { flex:1 1 135px; text-align:center; background:linear-gradient(180deg,#1d568b,#092f5d); color:#fff; text-decoration:none; padding:13px 12px; border-radius:10px; font-family:Georgia,serif; font-weight:bold; font-size:1.05rem; box-shadow:0 3px 8px rgba(8,43,85,.16); transition:transform .2s,background .2s; }
+.nav-buttons a:hover { background:#1769aa; transform:translateY(-2px); }
+.main-content { max-width:1320px; margin:0 auto; padding:0 6.8%; }
+.main-content > hr { display:none; }
+.main-content h3 { color:var(--navy); font-size:clamp(1.7rem,2.4vw,2.2rem); margin:25px 0 7px; padding-bottom:5px; border-bottom:1px solid rgba(36,91,139,.55); }
+.section-text { max-width:none; line-height:1.55; font-size:1.08rem; text-align:left; margin:8px 0 18px; color:#102f50; }
+.section-text p { margin:0 0 1em; }
+.paragraph-with-image { display:flex; align-items:center; gap:28px; margin:14px 0 20px; }
+.paragraph-with-image .section-text { flex:1 1 60%; min-width:0; }
+.scour-image { width:min(36%,390px); max-width:100%; height:auto; aspect-ratio: 2.6 / 1; object-fit:cover; border-radius:10px; box-shadow:0 4px 12px rgba(8,43,85,.16); }
+#chart_div { max-width:100%; margin:10px auto 24px; }
+#Reference_InText { white-space:pre-wrap; font-family:Georgia,serif; color:#102f50; }
+#last-updated { text-align:center; margin:22px auto 8px; color:var(--navy); }
+button { border:0; border-radius:8px; background:var(--navy); color:#fff; cursor:pointer; }
+@media (max-width:760px) { body { padding-bottom:130px; } .site-header { padding-left:5%; padding-right:5%; } .bridge-banner { height:145px; } .main-content { padding:0 5%; } .paragraph-with-image { flex-direction:column; align-items:stretch; } .scour-image { width:100%; max-width:100%; aspect-ratio:16/9; } .nav-buttons { gap:8px; padding:9px 4%; } .nav-buttons a { flex:1 1 40%; font-size:.95rem; } }
+</style>
+
 </head>
 
-<body style="background-color:#D3EEFF; margin-left:50px;">
-    <div style="background-color:#FFFFFF; margin: -50px; padding: 50px; margin-bottom: 20px;">
+<body>
+        <header class="site-header">
+        <img class="bridge-banner" src="bridge_site_assets/bridge-banner.png" alt="Wide view of a bridge over water">
         <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
         <h2>Student URN: 6976021</h2>
         <hr>
         <h2 style="font-family:calibri;"><b>Conference Paper: The structual problems with bridges over water</b></h2>
         <hr>
-    </div>
+    </header>
 
     <nav class="nav-buttons">
     <a href="#Abstract">Abstract</a>
@@ -268,6 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <p>Due to these issues, engineers must build measures to prevent these factors creating a major structural issue. They can do this is numerous ways, examples being added physical barriers, flow modifications to redirect the
       rivers energy and built in preventions like deep driven foundations that pass the calculated potential scour depth.</p>
     </div>
+     <img class="scour-image" src="bridge_site_assets/scour-pier.png" alt="Bridge pier standing in flowing water">
 </div>
 
     
@@ -291,7 +254,7 @@ document.addEventListener("DOMContentLoaded", function () {
             title: 'The percentage effects of each type of scours',
             width: 900,
             height: 600,
-            backgroundColor: '#D3EEFF',
+            backgroundColor: 'transparent',
             pieSliceTextStyle: {
             fontSize: 20,      
             bold: true,        
@@ -348,6 +311,8 @@ four four four four
     
 </div>
 
+ <!-- <script src="background.js"></script> -->
+    
 </body>
 
 
@@ -438,3 +403,20 @@ four four four four
 </script>
 
 </html>
+
+
+
+    <!--
+old code i dont need but refer back to
+
+    <table>
+        <tr><th><h3>Content</h3></th></tr>
+        <tr><td><a href="#Abstract">Abstract</a></td></tr>
+        <tr><td><a href="#Introduction">Introduction</a></td></tr>
+        <tr><td><a href="#Scours">Scours</a></td></tr>
+        <tr><td><a href="#Piers">Piers</a></td></tr>
+        <tr><td><a href="#Reference">Reference</a></td></tr>
+    </table>
+
+blue colour code if needed - 005A9C
+-->
